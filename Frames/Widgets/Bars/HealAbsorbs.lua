@@ -29,31 +29,7 @@ local function GetHealAbsorbs(frame)
 		return nil
 	end
 
-	local healAbsorbValue
-
-	if CreateUnitHealPredictionCalculator and UnitGetDetailedHealPrediction then
-		frame.healAbsorbCalculator = frame.healAbsorbCalculator or CreateUnitHealPredictionCalculator()
-		local calculator = frame.healAbsorbCalculator
-
-		if calculator.SetHealAbsorbClampMode then
-			pcall(calculator.SetHealAbsorbClampMode, calculator, 0)
-		end
-
-		UnitGetDetailedHealPrediction(unit, nil, calculator)
-
-		if calculator.GetHealAbsorbs then
-			local succeeded, value = pcall(calculator.GetHealAbsorbs, calculator)
-			if succeeded then
-				healAbsorbValue = value
-			end
-		end
-	end
-
-	if healAbsorbValue == nil and UnitGetTotalHealAbsorbs then
-		healAbsorbValue = UnitGetTotalHealAbsorbs(unit)
-	end
-
-	return healAbsorbValue
+	return UnitGetTotalHealAbsorbs(unit)
 end
 
 function HealAbsorbs:Ensure(frame)
