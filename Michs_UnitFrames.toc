@@ -1,9 +1,9 @@
-## Interface: 16001, 120105
+## Interface: 16001, 120107, 120200
 ## Title: Mich's UnitFrames
 ## Category: Mich's Toolkit
 ## Notes: Custom unit frames for player, target, pet, boss, and related units.
 ## Author: Mich
-## Version: 1.0.11
+## Version: 1.0.12
 ## SavedVariables: Michs_UnitFramesDB
 ## IconTexture: Interface\AddOns\Michs_UnitFrames\Media\LogoIcon.png
 
